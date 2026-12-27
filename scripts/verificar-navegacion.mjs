@@ -361,7 +361,7 @@ function revisarCsp(csp, etiqueta) {
   comprobar(`${etiqueta}: CSP font-src solo fuentes propias`, fuentes('font-src').join(' ') === "'self'", fuentes('font-src').join(' '));
   comprobar(
     `${etiqueta}: CSP connect-src con la API propia, Control360 y Vercel Blob (sin Google)`,
-    tiene('connect-src', "'self'", 'https://control360app.com', 'https://vercel.com', 'https://*.blob.vercel-storage.com') &&
+    tiene('connect-src', "'self'", 'https://control360app.com', 'https://app.c360e.com', 'https://vercel.com', 'https://*.blob.vercel-storage.com') &&
       !/google/.test(fuentes('connect-src').join(' ')),
   );
   comprobar(`${etiqueta}: CSP frame-ancestors 'none'`, tiene('frame-ancestors', "'none'"));
