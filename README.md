@@ -414,7 +414,7 @@ npx vercel env pull .env.local
 | `PQRS_IP_SALT`, `CRON_SECRET` | Se generan: `node -e "console.log(crypto.randomUUID())"`. |
 | `UPSTASH_REDIS_REST_URL/TOKEN` | Vercel → *Marketplace* → Upstash (plan gratuito). Opcionales. |
 | `EMPLEOS_DESTINO`, `EMPLEOS_REMITENTE` | Opcionales. Buzón y remitente de las postulaciones de empleos; sin ellas se usa el correo de `contactoEmpleo` (`src/data/vacantes.ts`) y el remitente de PQRS. Ver `docs/EMPLEOS-POSTULACION.md`. |
-| `C360_VACANTES_URL` | Opcional. URL pública de Control360 con las vacantes publicadas por Talento Humano (`https://control360app.com/api/talento/vacantes/dst`). Se lee **en el build**; sin ella, o si falla, la página usa `src/data/vacantes.ts`. |
+| `C360_VACANTES_URL` | Opcional. URL pública de Control360 con las vacantes publicadas por Talento Humano (`https://app.c360e.com/api/talento/vacantes/dst`). Se lee **en el build**; sin ella, o si falla, la página usa `src/data/vacantes.ts`. |
 | `PUBLIC_PQRS_BLOB_ACCESS` | **Ya no existe.** El acceso a los blobs es privado y fijo; si sigue definida en Vercel, borrarla. |
 
 Para desarrollo, Cloudflare publica un par de claves de prueba que **aceptan
@@ -461,7 +461,7 @@ Qué permite la CSP, además del propio origen:
 | `script-src` | `challenges.cloudflare.com` | Turnstile. **Sin `'unsafe-inline'`**. Vercel Analytics se sirve del mismo dominio (`/_vercel/insights/`) |
 | `frame-src` | `challenges.cloudflare.com` | El iframe de Turnstile |
 | `img-src` | `*.tile.openstreetmap.fr`, `placehold.co`, el bucket de Supabase de Control360, `data:` | Teselas del mapa, marcadores de imágenes que faltan, flyers de las vacantes |
-| `connect-src` | `control360app.com`, `vercel.com`, `*.blob.vercel-storage.com` | Vacantes vivas y subida de soportes de PQRS a Vercel Blob |
+| `connect-src` | `control360app.com` (hasta jul 2027), `app.c360e.com`, `vercel.com`, `*.blob.vercel-storage.com` | Vacantes vivas y subida de soportes de PQRS a Vercel Blob |
 | `style-src` | `'unsafe-inline'` | Hay atributos `style` en el HTML (iconos, tarjetas) y Leaflet los usa |
 | `font-src` | ninguno | Las fuentes son propias (Fontsource) |
 | `frame-ancestors` | `'none'` | Nadie puede incrustar el sitio en un iframe |

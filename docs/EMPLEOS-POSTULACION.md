@@ -657,7 +657,7 @@ Comparte con PQRS `TURNSTILE_SECRET`, `PUBLIC_TURNSTILE_SITE_KEY` y, si están,
 | `EMPLEOS_DESTINO` | no | Buzón de Talento Humano. Sin ella, `contactoEmpleo.email` de `src/data/vacantes.ts` (ghsantiagodetunja@gmail.com). Con `onboarding@resend.dev` tiene que ser el **titular de la cuenta** de `RESEND_API_KEY` |
 | `EMPLEOS_REMITENTE` | no | Remitente. Sin ella, `onboarding@resend.dev`. **Ya no hereda `PQRS_REMITENTE`** |
 | `EMPLEOS_RETENCION_ACTIVA` | no | Solo el valor exacto `1` enciende el borrado de las hojas de vida guardadas. Sin ella, simulacro |
-| `C360_VACANTES_URL` | no | Ruta pública de Control360 con las vacantes publicadas por Talento Humano (`https://control360app.com/api/talento/vacantes/dst`). Se lee **en el build**; sin ella o si falla, `src/data/vacantes.ts` |
+| `C360_VACANTES_URL` | no | Ruta pública de Control360 con las vacantes publicadas por Talento Humano (`https://app.c360e.com/api/talento/vacantes/dst`). Se lee **en el build**; sin ella o si falla, `src/data/vacantes.ts` |
 | `EMPLEOS_RETENCION_MESES` | no | Plazo de conservación. Sin ella, **6** |
 
 ### El orden importa: primero el remitente, después el destino
